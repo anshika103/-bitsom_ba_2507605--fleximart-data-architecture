@@ -1,8 +1,8 @@
 # FlexiMart Data Architecture Project
 
 **Student Name:** Anshika Ranjan
-**Student ID:** [Your ID]
-**Email:** [Your Email]
+**Student ID:** bitsom_ba_2507605
+**Email:** anshikaranjan103@gmail.com
 **Date:** January 8, 2026
 
 ## Project Overview
