@@ -1,0 +1,20 @@
+FLEXIMART DATA QUALITY REPORT
+=============================
+File: Customers_raw.csv
+- Number of records processed: 26
+- Number of duplicates removed: 1
+- Number of missing values handled: 5
+- Number of records loaded successfully: 25
+
+File: Products_raw.csv
+- Number of records processed: 20
+- Number of duplicates removed: 0
+- Number of missing values handled: 4
+- Number of records loaded successfully: 20
+
+File: Sales_raw.csv
+- Number of records processed: 41
+- Number of duplicates removed: 1
+- Number of missing values handled: 5
+- Number of records loaded successfully: 40
+

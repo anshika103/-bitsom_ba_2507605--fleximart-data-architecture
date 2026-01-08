@@ -1,0 +1,35 @@
+Section A: Limitations of RDBMS for FlexiMart
+The current relational database (PostgreSQL) used by FlexiMart relies on a rigid schema, which creates significant friction as the product catalog diversifies.
+
+Attribute Diversity: RDBMS requires every row in a table to share the same columns. For example, storing Laptop specs (RAM, Processor) and Shoe specs (Size, Color) in one table would result in many null values, wasting storage and complicating queries.
+
+Schema Rigidity: Adding new product types requires an ALTER TABLE command. In a large production database, schema migrations can cause downtime or lock tables, preventing FlexiMart from quickly adapting to market trends.
+
+Nested Data Complexity: Storing customer reviews in an RDBMS usually requires a separate table and complex JOINs. Managing these as nested objects within a single document (like in MongoDB) would allow for faster retrieval and a more natural data structure for hierarchical information.
+
+Section B: NoSQL Benefits for FlexiMart
+MongoDB offers a modern alternative to relational databases that directly addresses FlexiMart's scaling challenges.
+
+Flexible Schema: MongoDB’s document-based structure allows FlexiMart to store diverse products in a single collection without a rigid template. This means a "Laptop" document can contain technical specs like "Processor," while a "Shoe" document contains "Size" and "Material," all without triggering errors or leaving empty columns.
+NoSQL Benefits (MongoDB)
+
+Embedded Documents: Unlike RDBMS which requires complex JOINs to link reviews to products, MongoDB allows FlexiMart to nest customer reviews directly within the product document. This "embedding" makes data retrieval much faster, as one query fetches both the product details and all its associated reviews.
+
+Horizontal Scalability: MongoDB supports sharding, which distributes data across multiple servers. This allows FlexiMart to handle massive increases in traffic and data volume by adding more hardware, rather than being limited by the capacity of a single machine.
+NoSQL Benefits (MongoDB)
+
+Flexible Schema: FlexiMart can store laptops and shoes in the same collection without empty null columns.
+
+Embedded Data: We can store reviews directly inside product documents, making the app much faster by avoiding SQL JOINs.
+
+Section C: Trade-offs of MongoDB vs. RDBMS
+While MongoDB provides flexibility, it introduces two primary disadvantages for FlexiMart:
+
+Lack of ACID Compliance for Multi-Document Transactions: Unlike PostgreSQL/MySQL, which ensure strict data integrity across multiple tables during complex transactions (like simultaneous inventory updates and payment processing), MongoDB’s distributed nature can make maintaining absolute consistency more challenging.
+
+Data Redundancy and Storage Overhead: MongoDB’s "denormalized" approach involves duplicating data within documents to avoid JOINs. For FlexiMart, this can lead to significantly higher storage requirements and the risk of "update anomalies," where a change to a shared attribute (like a manufacturer's name) must be manually updated in every single product document.
+Trade-offs
+
+Consistency: MongoDB is "eventually consistent," which is slightly less strict than PostgreSQL's ACID rules for payments.
+
+Redundancy: Denormalizing data can lead to higher storage usage.
